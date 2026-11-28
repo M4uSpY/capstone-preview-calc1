@@ -1,0 +1,46 @@
+/* Cueva nocturna: azules profundos, cristales cian, tiza dorada para la trayectoria. Juego arriba, consola de preguntas abajo. */
+:root{
+  --bg:#070d1a; --panel:#0f1a2e; --line:#23385a; --text:#e9f0fb; --muted:#9db0cc;
+  --gold:#ffd166; --cyan:#7fe7ff; --red:#ff6b6b; --green:#6ee7a0; --violet:#b48cff;
+  --pixel:"Press Start 2P",ui-monospace,monospace; --display:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:var(--display);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px}
+.wrap{max-width:1150px;margin:0 auto;display:grid;gap:12px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.title{font:400 clamp(.8rem,2.2vw,1.05rem)/1.4 var(--pixel);color:var(--gold);margin:0;letter-spacing:.02em}
+.stats{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font:400 .7rem var(--pixel)}
+.hearts{color:var(--red);letter-spacing:4px;font-size:.95rem}
+.stars{color:var(--gold)}
+.zone{color:var(--cyan)}
+.game{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#0a1426}
+canvas{display:block;width:100%;height:auto}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,10,22,.78);padding:16px;text-align:center}
+.overlay[hidden]{display:none}
+.overlay .box{display:grid;gap:14px;justify-items:center;max-width:52ch}
+.overlay h2{font:400 clamp(1rem,3vw,1.6rem)/1.5 var(--pixel);margin:0;color:var(--gold)}
+.overlay p{margin:0;line-height:1.55;color:var(--text)}
+.console{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+@media (max-width:820px){.console{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:12px;min-width:0}
+.eyebrow{font:400 .62rem var(--pixel);color:var(--cyan);letter-spacing:.06em;line-height:1.6}
+.q{font-size:1.02rem;line-height:1.5;margin:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+.opt{font:600 1rem var(--mono);text-align:left;background:#0a1426;color:var(--text);border:2px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center;min-width:0}
+.opt kbd{font:400 .6rem var(--pixel);color:var(--bg);background:var(--muted);border-radius:4px;padding:4px 5px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt:disabled{opacity:.45;cursor:default}
+.opt.right{border-color:var(--green)} .opt.wrong{border-color:var(--red)}
+.opt:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{font:400 .7rem var(--pixel);background:var(--gold);color:#1b1305;border:0;border-radius:8px;padding:12px 16px;cursor:pointer;line-height:1.4}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.fb{font:400 .9rem var(--mono);line-height:1.6;min-height:1.6em;margin:0}
+.fb.good{color:var(--green)} .fb.bad{color:var(--red)}
+.math{font:400 .86rem var(--mono);line-height:1.7;color:var(--text)}
+.math b{color:var(--gold);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toggle{font:400 .8rem var(--mono);color:var(--muted);display:flex;gap:6px;align-items:center}
