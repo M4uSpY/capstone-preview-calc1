@@ -20,12 +20,24 @@ En VS Code también sirve la extensión **Live Server** (clic derecho → *Open 
 ## Estructura
 
 ```
-index.html        → la página (canvas + consola de preguntas)
-css/estilos.css   → colores y diseño
-js/niveles.js     → DATOS: plataformas, saltos, opciones, explicaciones y el jefe
-js/juego.js       → LÓGICA: simulación de saltos, combate y dibujo
-docs/             → informe, boceto y capturas
+index.html            → la página (escena del juego + consola de preguntas)
+css/estilos.css       → colores y diseño
+js/niveles.js         → DATOS: plataformas, saltos, opciones, explicaciones y el jefe
+js/juego.js           → LÓGICA: preguntas, simulación de saltos, vidas y combate
+js/escena.js          → ARTE Y ANIMACIÓN con Phaser 3 (sprites, partículas, efectos)
+js/arte.js            → imágenes en pixel art (generado, no editar a mano)
+js/lib/phaser.min.js  → Phaser 3, incluido para que funcione sin internet
+assets/originales/    → imágenes originales generadas con OpenAI
+assets/*.png          → las mismas, ya convertidas a pixel art
+tools/procesar_arte.py→ convierte assets/originales → assets/*.png y js/arte.js
+docs/                 → informe, boceto y capturas
 ```
+
+### Cambiar el arte
+
+1. Reemplaza o agrega la imagen en `assets/originales/` con el mismo nombre (por ejemplo `jefe.png`).
+2. Ejecuta `python tools/procesar_arte.py` (necesita `pip install pillow`).
+3. Recarga `index.html`. Si falta una imagen, el juego dibuja un sprite de respaldo.
 
 > Para cambiar una pregunta o una función casi siempre basta con editar `js/niveles.js`.
 

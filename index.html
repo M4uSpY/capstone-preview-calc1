@@ -20,9 +20,10 @@
   </div>
 
   <div class="game">
-    <canvas id="cv" width="1200" height="675" aria-label="Cueva con plataformas, Valentín y el jefe"></canvas>
+    <div id="game" role="img" aria-label="Cueva con plataformas, Valentín y el jefe"></div>
     <div class="overlay" id="intro">
       <div class="box">
+        <img class="cover" id="cover" alt="" hidden>
         <h2>Rescata a la princesa</h2>
         <p>Valentín cayó en la cueva. Cada salto sigue la gráfica de una función: elige la correcta para llegar a la siguiente plataforma sin caer al agua, tocar los pinchos ni chocar con las estalactitas. Al final, derrota al <b>Jefe Polinomio</b> derivándolo hasta que desaparezca.</p>
         <button class="btn" id="startBtn">Empezar</button>
@@ -48,7 +49,10 @@
     </section>
   </div>
 </div>
+<script src="js/lib/phaser.min.js"></script>
+<script src="js/arte.js"></script>
 <script src="js/niveles.js"></script>
+<script src="js/escena.js"></script>
 <script src="js/juego.js"></script>
 </body>
 </html>

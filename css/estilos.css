@@ -17,7 +17,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--display);padding-l
 .stars{color:var(--gold)}
 .zone{color:var(--cyan)}
 .game{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#0a1426}
-canvas{display:block;width:100%;height:auto}
+#game{aspect-ratio:16/9;width:100%}
+#game canvas{display:block;width:100%!important;height:auto!important;image-rendering:pixelated}
+.cover{width:min(100%,420px);image-rendering:pixelated;border:2px solid var(--line);border-radius:6px}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,10,22,.78);padding:16px;text-align:center}
 .overlay[hidden]{display:none}
 .overlay .box{display:grid;gap:14px;justify-items:center;max-width:52ch}
