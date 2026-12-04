@@ -11,23 +11,28 @@ function reset(){
 function setupQuestion(){
   $('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);
   $('stars').textContent=`★ ${S.stars}/5`;
-  $('fb').textContent='';$('fb').className='fb';S.tries=0;
+  $('fb').textContent='';$('fb').className='fb';S.tries=0;$('pista').hidden=true;
   if(S.phase==='jump'){
     const J=JUMPS[S.step];
-    $('zone').textContent=J.zone;$('stepLbl').textContent=`Salto ${S.step+1} de ${JUMPS.length}`;$('q').textContent=J.q;
-    $('math').innerHTML=`Origen (0, 0) = donde está Valentín.<br>Meta: <b>(${J.meta[0]}, ${J.meta[1]})</b><br>El salto sigue y = f(x) desde el origen.`;
+    $('zone').textContent=J.zone;$('stepLbl').textContent=`Salto ${S.step+1} de ${JUMPS.length}`;$('q').innerHTML=Mate.conMate(J.q);
+    $('math').innerHTML=`Origen (0, 0) = donde está Wilhelm.<br>Meta: <b>(${J.meta[0]}, ${J.meta[1]})</b><br>El salto sigue y = f(x) desde el origen.`;
     makeOpts(J.opts.map(o=>o[0]),i=>jump(i));
   } else if(S.phase==='boss'){
     const B=BOSS[S.boss];
     $('zone').textContent='Jefe · Derivadas';$('stepLbl').textContent=`Golpe ${S.boss+1} de ${BOSS.length}`;
-    $('q').textContent=`El Jefe Polinomio es P(x) = ${B.p}. Cada derivada correcta lo debilita. ¿Cuál es P′(x)?`;
+    $('q').innerHTML=Mate.conMate(`El jefe es $P(x) = ${B.p}$. Cada derivada correcta lo debilita. ¿Cuál es $P′(x)$?`);
     $('math').innerHTML=`Vida del jefe: <b>P(x) = ${B.p}</b><br>Regla de la potencia: (xⁿ)′ = n·xⁿ⁻¹ · constante → 0`;
     makeOpts(B.opts.map(o=>o[0]),i=>attack(i));
   }
 }
+// Solo se juega cuando no hay ningún aviso abierto (inicio o final)
+const jugando=()=>$('intro').hidden&&$('endOv').hidden;
+function bloquear(){document.querySelector('.console').inert=!jugando()}
+for(const id of['intro','endOv'])new MutationObserver(bloquear).observe($(id),{attributes:true,attributeFilter:['hidden']});
+bloquear();
 function makeOpts(labels,cb){
-  $('opts').innerHTML=labels.map((l,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${l}</span></button>`).join('');
-  $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled&&!S.busy)cb(+b.dataset.i)};
+  $('opts').innerHTML=labels.map((l,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${Mate.mat(l)}</span></button>`).join('');
+  $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled&&!S.busy&&jugando())cb(+b.dataset.i)};
 }
 function lock(on){document.querySelectorAll('.opt').forEach(b=>b.disabled=on)}
 addEventListener('keydown',e=>{if(/^[1-4]$/.test(e.key)&&!S.busy&&$('intro').hidden&&$('endOv').hidden){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b&&!b.disabled)b.click()}});
@@ -83,12 +88,13 @@ function attack(i){
     setTimeout(()=>{S.busy=false;if(S.hearts<=0)return gameOver();$('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);lock(false);btn.disabled=true},reduce?300:900);
   }
 }
-function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';setTimeout(()=>{$('endOv').hidden=false},reduce?300:2600);$('endP').textContent=`Valentín derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
-function gameOver(){$('endT').textContent='Valentín se quedó sin vidas';$('endP').textContent='Revisa la explicación de cada error y vuelve a intentarlo.';$('endOv').hidden=false}
+function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';setTimeout(()=>{$('endOv').hidden=false},reduce?300:2600);$('endP').textContent=`Wilhelm derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
+function gameOver(){$('endT').textContent='Wilhelm se quedó sin vidas';$('endP').textContent='Revisa la explicación de cada error y vuelve a intentarlo.';$('endOv').hidden=false}
 
-$('startBtn').onclick=()=>{$('intro').hidden=true;document.querySelector('.opt')?.focus()};
-$('endBtn').onclick=()=>{$('endOv').hidden=true;reset()};
+$('startBtn').onclick=()=>{$('intro').hidden=true;bloquear();document.querySelector('.opt')?.focus()};
+$('endBtn').onclick=()=>{$('endOv').hidden=true;bloquear();reset()};
 $('restartBtn').onclick=()=>{$('endOv').hidden=true;reset()};
 $('axesOn').onchange=render;
+$('pistaBtn').onclick=()=>{const t=S.phase==='jump'?PISTAS_SALTO[S.step]:PISTAS_JEFE[S.boss];if(t){$('pista').innerHTML='Pista: '+Mate.conMate(t);$('pista').hidden=false}};
 if(window.ARTE&&ARTE.portada){$('cover').src=ARTE.portada;$('cover').hidden=false}
 Vista.alListo(reset);

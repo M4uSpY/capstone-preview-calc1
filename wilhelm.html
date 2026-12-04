@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilhelm: sangre por venganza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="hud">
+    <h1 class="title">Wilhelm: sangre por venganza</h1>
+    <div class="stats">
+      <span class="zone" id="zone">Zona 1 · Funciones</span>
+      <span class="hearts" id="hearts" aria-label="Vidas">♥♥♥</span>
+      <span class="stars" id="stars">★ 0/5</span>
+    </div>
+  </div>
+
+  <div class="game">
+    <div id="game" role="img" aria-label="Cueva con plataformas, Wilhelm y el jefe"></div>
+    <div class="overlay" id="intro">
+      <div class="box">
+        <img class="cover" id="cover" alt="" hidden>
+        <h2>Rescata a la princesa</h2>
+        <p>Wilhelm cayó en la cueva. Cada salto sigue la gráfica de una función: elige la correcta para llegar a la siguiente plataforma sin caer al agua, tocar los pinchos ni chocar con las estalactitas. Al final, derrota al <b>Jefe Polinomio</b> derivándolo hasta que desaparezca.</p>
+        <button class="btn" id="startBtn">Empezar</button>
+        <a class="btn ghost enlace" href="index.html">Inicio</a>
+      </div>
+    </div>
+    <div class="overlay" id="endOv" hidden><div class="box"><h2 id="endT"></h2><p id="endP"></p><a class="btn enlace" href="index.html">Volver al inicio</a><button class="btn ghost" id="endBtn">Jugar otra vez</button></div></div>
+  </div>
+
+  <div class="console">
+    <section class="card">
+      <div class="eyebrow" id="stepLbl">Salto 1 de 5</div>
+      <p class="q" id="q"></p>
+      <div class="opts" id="opts"></div>
+      <p class="pista" id="pista" role="status" hidden></p>
+      <p class="fb" id="fb" role="status"></p>
+      <div class="row"><button class="btn ghost" id="pistaBtn">Ver pista</button></div>
+    </section>
+    <section class="card">
+      <div class="eyebrow">Plano de Wilhelm</div>
+      <div class="math" id="math"></div>
+      <div class="row">
+        <label class="toggle"><input type="checkbox" id="axesOn" checked> Mostrar ejes</label>
+        <button class="btn ghost" id="restartBtn">Reiniciar</button>
+        <a class="btn ghost enlace" href="index.html">Inicio</a>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/lib/phaser.min.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/mate.js"></script>
+<script src="js/niveles.js"></script>
+<script src="js/escena.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+/* Capítulo de Ingrid: usa los colores y componentes de estilos.css */
+#lienzo{aspect-ratio:16/9;width:100%;height:auto;display:block}
+.relato{font-size:1.1rem;line-height:1.55;margin:0;min-height:4.65em;max-width:65ch}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pregunta{display:grid;gap:12px}
+.acciones .btn{min-height:44px;box-sizing:border-box}
+.acciones a.btn{text-decoration:none}
+.acciones #seguir{margin-left:auto}
+.fb:empty{display:none}
+.panel ::selection{background:var(--violet);color:var(--bg)}
+@media (max-width:420px){.title{font-size:.72rem}.stats{gap:10px;font-size:.6rem}.relato{min-height:7.75em}.acciones .btn{padding-inline:10px;font-size:.6rem}}
+/* Tono rojo del capítulo */
+:root{--bg:#1a080d;--panel:#2b0f17;--line:#6b2a38}
+.opt{background:#1c0a10}
+.lectura{margin:0;font:400 .85rem var(--mono);color:var(--cyan);min-height:1.4em}
+#lienzo{touch-action:pan-y;cursor:crosshair}

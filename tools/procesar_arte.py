@@ -5,7 +5,8 @@
 - Si un sprite viene con fondo opaco, quita el color de fondo desde las esquinas.
 - Guarda assets/<nombre>.png y escribe js/arte.js con las imágenes embebidas (funciona con doble clic, file://).
 
-Uso:  python tools/procesar_arte.py
+Uso:  python tools/procesar_arte.py          (todo)
+      python tools/procesar_arte.py ingrid   (solo el capítulo de Ingrid)
 """
 import base64, io, json, pathlib
 from PIL import Image
@@ -20,6 +21,14 @@ ARTE = {
     "estrella": ("sprite", 16), "cristal": ("sprite", 44),
     "tile_suelo": ("tile", 24), "tile_roca": ("tile", 24),
     "fondo_cueva": ("fondo", (576, 324)), "portada": ("fondo", (384, 256)),
+}
+
+# Capítulo de Ingrid → js/arte2.js. El tercer dato es el borde superior del recorte 16:9.
+ARTE2 = {
+    "ingrid": ("sprite", 72), "criatura": ("sprite", 110),
+    "c2_taberna": ("fondo", (480, 270)), "c2_explosion": ("fondo", (480, 270)), "c2_escombros": ("fondo", (480, 270)),
+    "c2_ruinas": ("fondo", (480, 270)), "c2_camino": ("fondo", (480, 270), 30), "c2_criatura": ("fondo", (480, 270)),
+    "c2_entidad": ("fondo", (480, 270), 40), "c2_wilhelm": ("fondo", (480, 270), 140),
 }
 
 def quitar_fondo(im, tol=40):
@@ -40,7 +49,7 @@ def paleta(im, colores):
     rgb = im.convert("RGB").quantize(colors=colores, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGBA")
     rgb.putalpha(alfa); return rgb
 
-def procesar(nombre, tipo, tam):
+def procesar(nombre, tipo, tam, arriba=None):
     im = Image.open(ORIG / f"{nombre}.png")
     if tipo == "sprite":
         im = quitar_fondo(im); im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
@@ -51,19 +60,26 @@ def procesar(nombre, tipo, tam):
         return paleta(im.resize((tam, tam), Image.Resampling.BOX), 16)
     W, H = tam; r = W / H  # recorta al centro a la proporción pedida
     if im.width / im.height > r: nw = round(im.height * r); im = im.crop(((im.width - nw) // 2, 0, (im.width + nw) // 2, im.height))
-    else: nh = round(im.width / r); im = im.crop((0, (im.height - nh) // 2, im.width, (im.height + nh) // 2))
-    return paleta(im.resize((W, H), Image.Resampling.BOX), 48)
+    else: nh = round(im.width / r); y = (im.height - nh) // 2 if arriba is None else min(arriba, im.height - nh); im = im.crop((0, y, im.width, y + nh))
+    return paleta(im.resize((W, H), Image.Resampling.BOX), 48 if arriba is None and not nombre.startswith("c2_") else 96)
 
-def main():
+def exportar(lista, archivo, variable):
     datos = {}
-    for nombre, (tipo, tam) in ARTE.items():
+    for nombre, (tipo, tam, *extra) in lista.items():
         if not (ORIG / f"{nombre}.png").exists(): print(f"  falta  {nombre}.png (se usará el respaldo)"); continue
-        im = procesar(nombre, tipo, tam); im.save(SALIDA / f"{nombre}.png")
+        im = procesar(nombre, tipo, tam, *extra)
+        if variable == "ARTE2" and tipo == "fondo": im = im.convert("RGB").quantize(64, dither=Image.Dither.NONE)  # más liviano
+        im.save(SALIDA / f"{nombre}.png")
         buf = io.BytesIO(); im.save(buf, "PNG", optimize=True)
         datos[nombre] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
         print(f"  ok     {nombre}.png → {im.width}×{im.height}")
-    js = "// Generado por tools/procesar_arte.py: no editar a mano.\n// Imágenes del juego en pixel art (dataURI). Si está vacío, js/escena.js usa sprites de respaldo.\nwindow.ARTE = " + json.dumps(datos, indent=1) + ";\n"
-    (RAIZ / "js" / "arte.js").write_text(js, encoding="utf-8"); print(f"js/arte.js: {len(datos)} imágenes")
+    js = "// Generado por tools/procesar_arte.py: no editar a mano.\n// Imágenes del juego en pixel art (dataURI). Si está vacío, js/escena.js usa sprites de respaldo.\nwindow." + variable + " = " + json.dumps(datos, indent=1) + ";\n"
+    (RAIZ / "js" / archivo).write_text(js, encoding="utf-8", newline=chr(10)); print(f"js/{archivo}: {len(datos)} imágenes")
+
+def main():
+    import sys
+    if "ingrid" not in sys.argv: exportar(ARTE, "arte.js", "ARTE")
+    exportar(ARTE2, "arte2.js", "ARTE2")
 
 if __name__ == "__main__":
     main()

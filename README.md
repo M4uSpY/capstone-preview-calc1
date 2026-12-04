@@ -20,7 +20,9 @@ En VS Code también sirve la extensión **Live Server** (clic derecho → *Open 
 ## Estructura
 
 ```
-index.html            → la página (escena del juego + consola de preguntas)
+index.html            → inicio: elegir capítulo
+wilhelm.html          → capítulo de Wilhelm
+ingrid.html           → capítulo de Ingrid
 css/estilos.css       → colores y diseño
 js/niveles.js         → DATOS: plataformas, saltos, opciones, explicaciones y el jefe
 js/juego.js           → LÓGICA: preguntas, simulación de saltos, vidas y combate
