@@ -26,16 +26,17 @@ function setupQuestion(){
   }
 }
 // Solo se juega cuando no hay ningún aviso abierto (inicio o final)
-const jugando=()=>$('intro').hidden&&$('endOv').hidden;
+const jugando=()=>$('intro').hidden&&$('endOv').hidden&&$('cuento').hidden;
 function bloquear(){document.querySelector('.console').inert=!jugando()}
-for(const id of['intro','endOv'])new MutationObserver(bloquear).observe($(id),{attributes:true,attributeFilter:['hidden']});
+for(const id of['intro','endOv','cuento'])new MutationObserver(bloquear).observe($(id),{attributes:true,attributeFilter:['hidden']});
 bloquear();
 function makeOpts(labels,cb){
-  $('opts').innerHTML=labels.map((l,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${Mate.mat(l)}</span></button>`).join('');
+  const orden=mezclar(labels.length);
+  $('opts').innerHTML=orden.map((i,n)=>`<button class="opt" data-i="${i}"><kbd>${n+1}</kbd><span>${Mate.mat(labels[i])}</span></button>`).join('');
   $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled&&!S.busy&&jugando())cb(+b.dataset.i)};
 }
 function lock(on){document.querySelectorAll('.opt').forEach(b=>b.disabled=on)}
-addEventListener('keydown',e=>{if(/^[1-4]$/.test(e.key)&&!S.busy&&$('intro').hidden&&$('endOv').hidden){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b&&!b.disabled)b.click()}});
+addEventListener('keydown',e=>{if(/^[1-4]$/.test(e.key)&&!S.busy&&jugando()){const b=$('opts').children[+e.key-1];if(b&&!b.disabled)b.click()}});
 
 /* ===== Saltos ===== */
 function simulate(J,f){
@@ -63,7 +64,7 @@ function jump(i){
       btn.classList.add('right');S.hero={x:J.from.x+J.meta[0],y:J.from.y+J.meta[1]};S.path=[];
       if(S.tries===1){S.stars++;Vista.estrella(S.step);S.collected.push(S.step)}
       $('fb').className='fb good';$('fb').innerHTML='¡Aterrizó! '+J.ok;
-      setTimeout(()=>{S.busy=false;S.step++;if(S.step>=JUMPS.length){S.phase='boss';}setupQuestion();render()},reduce?300:1400);
+      setTimeout(()=>{S.busy=false;S.step++;if(S.step>=JUMPS.length){S.phase='boss';contar('antesJefe')}setupQuestion();render()},reduce?300:1400);
     } else {
       btn.classList.add('wrong');S.hearts--;Vista.dano(S);
       const why={spikes:'¡Tocó la bola de pinchos!',ceiling:'¡Chocó con las estalactitas!',top:'Salió volando fuera de la cueva.',water:'¡Cayó al agua!',wall:'Chocó contra una pared de roca.',short:'No llegó a la plataforma.',gap:'La función no existe en ese tramo.',land:'Cayó en otra plataforma.'}[sim.end];
@@ -88,7 +89,7 @@ function attack(i){
     setTimeout(()=>{S.busy=false;if(S.hearts<=0)return gameOver();$('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);lock(false);btn.disabled=true},reduce?300:900);
   }
 }
-function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';setTimeout(()=>{$('endOv').hidden=false},reduce?300:2600);$('endP').textContent=`Wilhelm derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
+function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';setTimeout(()=>contar('final',()=>{$('endOv').hidden=false}),reduce?300:2600);$('endP').textContent=`Wilhelm derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
 function gameOver(){$('endT').textContent='Wilhelm se quedó sin vidas';$('endP').textContent='Revisa la explicación de cada error y vuelve a intentarlo.';$('endOv').hidden=false}
 
 $('startBtn').onclick=()=>{$('intro').hidden=true;bloquear();document.querySelector('.opt')?.focus()};
@@ -98,3 +99,17 @@ $('axesOn').onchange=render;
 $('pistaBtn').onclick=()=>{const t=S.phase==='jump'?PISTAS_SALTO[S.step]:PISTAS_JEFE[S.boss];if(t){$('pista').innerHTML='Pista: '+Mate.conMate(t);$('pista').hidden=false}};
 if(window.ARTE&&ARTE.portada){$('cover').src=ARTE.portada;$('cover').hidden=false}
 Vista.alListo(reset);
+
+/* ===== Historia (js/historia1.js): dibujo, texto letra a letra, Continuar y Saltar ===== */
+let cuento=null,reloj=null;
+function contar(parte,fin){cuento={lista:HISTORIA1[parte],n:0,fin};$('cuento').hidden=false;pantalla()}
+function pantalla(){
+  const p=cuento.lista[cuento.n];$('cuentoImg').src=`assets/${p.img}.png`;$('cuentoBestia').hidden=!p.bestia;
+  $('cuentoVoz').textContent=p.txt;clearInterval(reloj);
+  if(reduce){$('cuentoTxt').textContent=p.txt;}else{let k=0;$('cuentoTxt').textContent='';reloj=setInterval(()=>{$('cuentoTxt').textContent=p.txt.slice(0,++k);if(k>=p.txt.length)clearInterval(reloj)},28)}
+  $('cuentoSeguir').focus({preventScroll:true});
+}
+function cerrarCuento(){clearInterval(reloj);const f=cuento.fin;cuento=null;$('cuento').hidden=true;bloquear();if(f)f();else document.querySelector('#opts .opt')?.focus({preventScroll:true})}
+$('cuentoSeguir').onclick=()=>{const t=$('cuentoVoz').textContent;if($('cuentoTxt').textContent!==t){clearInterval(reloj);$('cuentoTxt').textContent=t;return}if(++cuento.n<cuento.lista.length)pantalla();else cerrarCuento()};
+$('cuentoSaltar').onclick=cerrarCuento;
+contar('inicio',()=>{$('intro').hidden=false;$('startBtn').focus({preventScroll:true})});

@@ -21,7 +21,15 @@
 
   <div class="game">
     <div id="game" role="img" aria-label="Cueva con plataformas, Wilhelm y el jefe"></div>
-    <div class="overlay" id="intro">
+    <div class="overlay" id="cuento" hidden>
+      <div class="box cuento">
+        <div class="cuadro"><img id="cuentoImg" alt="" width="480" height="270"><img id="cuentoBestia" class="bestia" src="assets/criatura.png" alt="" hidden></div>
+        <p class="relato" id="cuentoTxt" aria-hidden="true"></p>
+        <p class="oculto" id="cuentoVoz" aria-live="polite"></p>
+        <div class="row"><button class="btn ghost" id="cuentoSaltar">Saltar</button><button class="btn" id="cuentoSeguir">Continuar</button></div>
+      </div>
+    </div>
+    <div class="overlay" id="intro" hidden>
       <div class="box">
         <img class="cover" id="cover" alt="" hidden>
         <h2>Rescata a la princesa</h2>
@@ -57,6 +65,7 @@
 <script src="js/arte.js"></script>
 <script src="js/mate.js"></script>
 <script src="js/niveles.js"></script>
+<script src="js/historia1.js"></script>
 <script src="js/escena.js"></script>
 <script src="js/juego.js"></script>
 </body>

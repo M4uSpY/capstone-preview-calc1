@@ -31,6 +31,10 @@ ARTE2 = {
     "c2_entidad": ("fondo", (480, 270), 40), "c2_wilhelm": ("fondo", (480, 270), 140),
 }
 
+# Archivo de origen cuando no se llama igual que la imagen del juego
+FUENTE = {"heroe_idle": "wilhelm_idle", "heroe_salto": "wilhelm_salto", "heroe_ataque": "wilhelm_ataque_v2",
+          "jefe": "jefe_guerrero", "portada": "portada_wilhelm"}
+
 def quitar_fondo(im, tol=40):
     im = im.convert("RGBA"); px = im.load(); w, h = im.size
     if min(px[0, 0][3], px[w - 1, 0][3], px[0, h - 1][3], px[w - 1, h - 1][3]) < 250:
@@ -50,7 +54,7 @@ def paleta(im, colores):
     rgb.putalpha(alfa); return rgb
 
 def procesar(nombre, tipo, tam, arriba=None):
-    im = Image.open(ORIG / f"{nombre}.png")
+    im = Image.open(ORIG / f"{FUENTE.get(nombre, nombre)}.png")
     if tipo == "sprite":
         im = quitar_fondo(im); im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
         w = max(1, round(im.width * tam / im.height))
@@ -66,7 +70,7 @@ def procesar(nombre, tipo, tam, arriba=None):
 def exportar(lista, archivo, variable):
     datos = {}
     for nombre, (tipo, tam, *extra) in lista.items():
-        if not (ORIG / f"{nombre}.png").exists(): print(f"  falta  {nombre}.png (se usará el respaldo)"); continue
+        if not (ORIG / f"{FUENTE.get(nombre, nombre)}.png").exists(): print(f"  falta  {nombre}.png (se usará el respaldo)"); continue
         im = procesar(nombre, tipo, tam, *extra)
         if variable == "ARTE2" and tipo == "fondo": im = im.convert("RGB").quantize(64, dither=Image.Dither.NONE)  # más liviano
         im.save(SALIDA / f"{nombre}.png")

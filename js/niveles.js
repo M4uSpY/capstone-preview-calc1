@@ -63,4 +63,6 @@ const PISTAS_JEFE=[
  "La derivada de $6x$ es solo su coeficiente. La constante pasa a 0.",
  "Una constante no cambia. ¿Cuál es la pendiente de una recta horizontal?"
 ];
-if(typeof module!=='undefined')module.exports={JUMPS,BOSS,PISTAS_SALTO,PISTAS_JEFE};
+// Orden al azar de n opciones (la correcta no queda siempre de primera)
+function mezclar(n){const o=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+if(typeof module!=='undefined')module.exports={JUMPS,BOSS,PISTAS_SALTO,PISTAS_JEFE,mezclar};
