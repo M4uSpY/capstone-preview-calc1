@@ -6,6 +6,7 @@
 - Guarda assets/<nombre>.png y escribe js/arte.js con las imágenes embebidas (funciona con doble clic, file://).
 
 Uso:  python tools/procesar_arte.py          (todo)
+      python tools/procesar_arte.py historia (solo los dibujos de la historia de Wilhelm)
       python tools/procesar_arte.py ingrid   (solo el capítulo de Ingrid)
 """
 import base64, io, json, pathlib
@@ -30,6 +31,10 @@ ARTE2 = {
     "c2_ruinas": ("fondo", (480, 270)), "c2_camino": ("fondo", (480, 270), 30), "c2_criatura": ("fondo", (480, 270)),
     "c2_entidad": ("fondo", (480, 270), 40), "c2_wilhelm": ("fondo", (480, 270), 140),
 }
+
+# Historia de Wilhelm: solo PNG en assets/ (las carga wilhelm.html con <img>, no van embebidas)
+HISTORIA_W = {n: ("fondo", (480, 270)) for n in ["w_hombre", "w_celebracion", "w_esposa", "w_grito", "w_explosion", "w_escombros",
+              "w_silueta", "w_capital", "w_ritual", "w_entidad", "w_libre", "w_partida"]}
 
 # Archivo de origen cuando no se llama igual que la imagen del juego
 FUENTE = {"heroe_idle": "wilhelm_idle", "heroe_salto": "wilhelm_salto", "heroe_ataque": "wilhelm_ataque_v2",
@@ -65,7 +70,7 @@ def procesar(nombre, tipo, tam, arriba=None):
     W, H = tam; r = W / H  # recorta al centro a la proporción pedida
     if im.width / im.height > r: nw = round(im.height * r); im = im.crop(((im.width - nw) // 2, 0, (im.width + nw) // 2, im.height))
     else: nh = round(im.width / r); y = (im.height - nh) // 2 if arriba is None else min(arriba, im.height - nh); im = im.crop((0, y, im.width, y + nh))
-    return paleta(im.resize((W, H), Image.Resampling.BOX), 48 if arriba is None and not nombre.startswith("c2_") else 96)
+    return paleta(im.resize((W, H), Image.Resampling.BOX), 48 if arriba is None and not nombre.startswith(("c2_", "w_")) else 96)
 
 def exportar(lista, archivo, variable):
     datos = {}
@@ -80,8 +85,16 @@ def exportar(lista, archivo, variable):
     js = "// Generado por tools/procesar_arte.py: no editar a mano.\n// Imágenes del juego en pixel art (dataURI). Si está vacío, js/escena.js usa sprites de respaldo.\nwindow." + variable + " = " + json.dumps(datos, indent=1) + ";\n"
     (RAIZ / "js" / archivo).write_text(js, encoding="utf-8", newline=chr(10)); print(f"js/{archivo}: {len(datos)} imágenes")
 
+def solo_png(lista):
+    for nombre, (tipo, tam) in lista.items():
+        if not (ORIG / f"{nombre}.png").exists(): print(f"  falta  {nombre}.png"); continue
+        im = procesar(nombre, tipo, tam).convert("RGB").quantize(64, dither=Image.Dither.NONE)
+        im.save(SALIDA / f"{nombre}.png", optimize=True); print(f"  ok     {nombre}.png → {im.width}×{im.height}")
+
 def main():
     import sys
+    if "historia" in sys.argv: return solo_png(HISTORIA_W)
+    solo_png(HISTORIA_W)
     if "ingrid" not in sys.argv: exportar(ARTE, "arte.js", "ARTE")
     exportar(ARTE2, "arte2.js", "ARTE2")
 

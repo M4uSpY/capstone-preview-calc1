@@ -10,6 +10,8 @@ test('la historia de Wilhelm sigue el texto: 13 pantallas antes, 1 antes del jef
     assert.ok(p.txt.length > 0 && p.txt.length <= 170, p.txt);
     if (p.fx) assert.ok(['brasas', 'humo', 'destello', 'aura', 'silencio'].includes(p.fx), p.fx);
   }
+  // Los dibujos son propios de Wilhelm (no los del capítulo de Ingrid), salvo la cueva del jefe
+  for (const p of Object.values(HISTORIA1).flat()) assert.match(p.img, /^(w_|portada$)/, p.img);
   const todo = Object.values(HISTORIA1).flat().map(p => p.txt).join(' ');
   for (const clave of ['Wilhelm Olfrid', 'Haafingar', 'grito', 'explosión', 'ritual', 'humanidad', 'sangre de la bestia', 'fue humano']) assert.ok(todo.includes(clave), clave);
 });
