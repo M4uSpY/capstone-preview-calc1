@@ -45,6 +45,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--display);padding-l
 .math{font:400 .86rem var(--mono);line-height:1.7;color:var(--text)}
 .math b{color:var(--gold);font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.centro{justify-content:center}
 .toggle{font:400 .8rem var(--mono);color:var(--muted);display:flex;gap:6px;align-items:center}
 .enlace{text-decoration:none}
 .pista{margin:0;line-height:1.7;color:var(--gold)}
@@ -59,9 +60,8 @@ math{font-size:1.15em}
 .cuento{position:absolute;inset:0;z-index:2;background:#05070f;overflow:hidden}
 .escena{position:absolute;inset:0;overflow:hidden}
 .escena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.escena .bestia{inset:auto 4% 22% auto;width:34%;height:auto;object-fit:contain}
 .cuento .texto{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 14px;display:grid;gap:10px;background:linear-gradient(transparent,rgba(5,7,15,.86) 38%,rgba(5,7,15,.95))}
-.cuento .relato{margin:0;font-size:1.08rem;line-height:1.55;min-height:3.1em;max-width:70ch;text-shadow:0 2px 0 #000}
+.cuento .relato{margin:0;font-size:1.08rem;line-height:1.55;min-height:4.65em;max-width:70ch;text-shadow:0 2px 0 #000}
 .cuento .row{justify-content:flex-end}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fx{position:absolute;inset:0;pointer-events:none}
@@ -69,8 +69,6 @@ math{font-size:1.15em}
 @media (prefers-reduced-motion:no-preference){
   .escena.nueva img:first-child{animation:aparecer .9s ease-out,acercar 16s ease-out forwards}
   .escena.nueva[data-lado="1"] img:first-child{animation:aparecer .9s ease-out,acercar2 16s ease-out forwards}
-  .escena .bestia{animation:respirar 2.6s ease-in-out infinite}
-  .escena.nueva .bestia{animation:aparecer 1.6s ease-out,respirar 2.6s 1.6s ease-in-out infinite}
   /* Brasas que suben */
   .escena[data-fx=brasas] .fx i{display:block;bottom:-8px;width:5px;height:5px;background:#ffb347;box-shadow:0 0 8px #ff7a3d;animation:subir 4.5s linear infinite}
   /* Humo que pasa */
@@ -84,16 +82,15 @@ math{font-size:1.15em}
   /* Silencio: la escena se oscurece por los bordes */
   .escena[data-fx=silencio]::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 35%,rgba(0,0,0,.75));animation:aparecer 2.4s ease-out}
 }
-.fx i:nth-child(1){left:6%;animation-delay:0s!important}.fx i:nth-child(2){left:14%;animation-delay:-1.3s!important;top:8%}
-.fx i:nth-child(3){left:22%;animation-delay:-2.9s!important}.fx i:nth-child(4){left:31%;animation-delay:-.7s!important;top:40%}
-.fx i:nth-child(5){left:39%;animation-delay:-3.6s!important}.fx i:nth-child(6){left:47%;animation-delay:-2.1s!important;top:22%}
-.fx i:nth-child(7){left:55%;animation-delay:-4.2s!important}.fx i:nth-child(8){left:63%;animation-delay:-1.8s!important;top:55%}
-.fx i:nth-child(9){left:71%;animation-delay:-.4s!important}.fx i:nth-child(10){left:79%;animation-delay:-3.1s!important;top:30%}
-.fx i:nth-child(11){left:87%;animation-delay:-2.5s!important}.fx i:nth-child(12){left:94%;animation-delay:-5s!important;top:12%}
+.fx i:nth-child(1){left:6%;animation-delay:0s!important}.fx i:nth-child(2){bottom:auto!important;left:14%;animation-delay:-1.3s!important;top:8%}
+.fx i:nth-child(3){left:22%;animation-delay:-2.9s!important}.fx i:nth-child(4){bottom:auto!important;left:31%;animation-delay:-.7s!important;top:40%}
+.fx i:nth-child(5){left:39%;animation-delay:-3.6s!important}.fx i:nth-child(6){bottom:auto!important;left:47%;animation-delay:-2.1s!important;top:22%}
+.fx i:nth-child(7){left:55%;animation-delay:-4.2s!important}.fx i:nth-child(8){bottom:auto!important;left:63%;animation-delay:-1.8s!important;top:55%}
+.fx i:nth-child(9){left:71%;animation-delay:-.4s!important}.fx i:nth-child(10){bottom:auto!important;left:79%;animation-delay:-3.1s!important;top:30%}
+.fx i:nth-child(11){left:87%;animation-delay:-2.5s!important}.fx i:nth-child(12){bottom:auto!important;left:94%;animation-delay:-5s!important;top:12%}
 @keyframes aparecer{from{opacity:0}}
 @keyframes acercar{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2.5%,-1.5%)}}
 @keyframes acercar2{from{transform:scale(1.14) translate(2%,-1%)}to{transform:scale(1.03)}}
-@keyframes respirar{50%{transform:scale(1.04,.97) translateY(2%)}}
 @keyframes subir{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-80vh) translateX(20px);opacity:0}}
 @keyframes humo{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
 @keyframes temblar{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,-2px)}}
@@ -121,11 +118,41 @@ math{font-size:1.15em}
 }
 /* Mientras se cuenta la historia, las preguntas no se muestran: el escenario usa todo el espacio */
 .wrap:has(#cuento:not([hidden])) .console{display:none}
-/* Pantallas anchas de computador: preguntas en una columna a la derecha y escenario más grande */
-@media (min-width:1100px) and (min-aspect-ratio:3/2){
-  .wrap{max-width:1800px;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr)}
+/* Pantallas anchas de computador: la pregunta en una columna a la derecha (opciones una bajo otra, sin cortes);
+   el plano de Wilhelm en una franja bajo el juego; escenario más grande */
+@media (min-width:900px) and (min-aspect-ratio:4/3){
+  .wrap{max-width:1800px;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px);grid-template-rows:auto minmax(0,1fr) auto}
   .hud{grid-column:1/-1}
-  .game{grid-column:1;grid-row:2;max-height:calc((min(1800px,100vw - 32px) - 432px)*9/16)}
-  .console,.panel{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:start;overflow-y:auto;max-height:100%;box-sizing:border-box}
-  .wrap:has(#cuento:not([hidden])) .game{grid-column:1/-1;max-height:calc(min(1800px,100vw - 32px)*9/16)}
+  .game{grid-column:1;grid-row:2/4;max-height:calc((min(1800px,100vw - 32px) - clamp(340px,32vw,460px) - 12px)*9/16)}
+  .console{display:contents}
+  .console[inert] .card{opacity:.45}
+  .console>.card:first-child,.panel{grid-column:2;grid-row:2/4;align-content:start;overflow-y:auto;max-height:100%;box-sizing:border-box}
+  .console>.card:last-child{grid-column:1;grid-row:3;grid-template-columns:1fr auto;align-items:center;padding:8px 12px;gap:4px 12px}
+  .console>.card:last-child .eyebrow{grid-column:1/-1}
+  .console>.card:last-child .math{font-size:.8rem;line-height:1.5}
+  .wrap:has(.console>.card:last-child) .game{grid-row:2}
+  .opts{grid-template-columns:1fr;gap:6px}
+  .opt{padding:8px 10px;gap:8px}
+  .card{gap:8px}
+  .wrap:has(#cuento:not([hidden])) .game{grid-column:1/-1;grid-row:2/4;max-height:calc(min(1800px,100vw - 32px)*9/16)}
+}
+/* Pantallas bajas de computador: letra y espacios más compactos en la columna de preguntas */
+@media (min-width:900px) and (min-aspect-ratio:4/3) and (max-height:700px){
+  .console .card,.panel{padding:10px;gap:6px}
+  .q{font-size:.92rem;line-height:1.4}
+  .formula{font-size:1.05rem;padding-block:0}
+  .opt{padding:6px 10px;font-size:.88rem}
+  .pista,.fb,.lectura{font-size:.8rem;line-height:1.45}
+  .relato{font-size:1rem;min-height:3.2em}
+  .row .btn,.acciones .btn{min-height:44px;padding-block:8px}
+}
+/* Avisos (Empezar, fin) en computador: se adaptan al alto del escenario y nunca dejan botones fuera */
+@media (min-width:821px){
+  .game{container-type:size;min-height:min(240px,40vh)}
+  .overlay{overflow:auto;place-items:safe center;padding:12px}
+  .overlay .box{gap:10px}
+  .cover{max-height:34cqh;width:auto;max-width:100%}
+  .overlay p{font-size:clamp(.82rem,3.2cqh,1rem);line-height:1.45}
+  .overlay .btn{min-height:44px;box-sizing:border-box}
+  @container (max-height:420px){.cover{display:none}.overlay h2{font-size:.9rem}}
 }

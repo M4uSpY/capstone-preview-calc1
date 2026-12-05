@@ -50,6 +50,7 @@
     $('fb').className = 'fb ' + (r.ok ? 'good' : 'bad'); $('fb').innerHTML = (r.ok ? '¡Bien! ' : 'Todavía no. ') + Mate.conMate(r.texto);
     Dibujo.mostrar({ q: p.q, valor: p.q.opts[i].v, ok: r.ok, golpes: p.golpes + (r.ok && p.q.parte === 'criatura' ? 1 : 0) }, 'Gráfica con tu respuesta. ' + r.texto.replace(/[${}]/g, ''));
     if (r.ok || s.vidas <= 0) {
+      $('pista').hidden = true; // ya respondió bien: deja espacio a la explicación
       [...$('opts').children].forEach(o => { o.disabled = true; });
       $('seguir').hidden = false; $('seguir').textContent = 'Continuar'; $('seguir').focus({ preventScroll: true });
     } else [...$('opts').children].find(o => !o.disabled).focus({ preventScroll: true });

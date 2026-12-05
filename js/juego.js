@@ -107,14 +107,14 @@ Vista.alListo(reset);
 let cuento=null,reloj=null;
 function contar(parte,fin){cuento={lista:HISTORIA1[parte],n:0,fin};$('cuento').hidden=false;pantalla()}
 function pantalla(){
-  const p=cuento.lista[cuento.n],e=$('cuentoEscena');$('cuentoImg').src=`assets/${p.img}.png`;$('cuentoBestia').hidden=!p.bestia;
+  const p=cuento.lista[cuento.n],e=$('cuentoEscena');$('cuentoImg').src=`assets/${p.img}.png`;
   // Reinicia las animaciones de la escena (acercamiento lento, aparición y efecto)
   e.dataset.fx=p.fx||'';e.dataset.lado=cuento.n%2;e.classList.remove('nueva');void e.offsetWidth;e.classList.add('nueva');
-  $('cuentoVoz').textContent=p.txt;clearInterval(reloj);
+  setTimeout(()=>{$('cuentoVoz').textContent=p.txt},60);clearInterval(reloj);
   if(reduce){$('cuentoTxt').textContent=p.txt;}else{let k=0;$('cuentoTxt').textContent='';reloj=setInterval(()=>{$('cuentoTxt').textContent=p.txt.slice(0,++k);if(k>=p.txt.length)clearInterval(reloj)},28)}
   $('cuentoSeguir').focus({preventScroll:true});
 }
 function cerrarCuento(){if(!cuento)return;clearInterval(reloj);const f=cuento.fin;cuento=null;$('cuento').hidden=true;bloquear();if(f)f();else document.querySelector('#opts .opt')?.focus({preventScroll:true})}
-$('cuentoSeguir').onclick=()=>{if(!cuento)return;const t=$('cuentoVoz').textContent;if($('cuentoTxt').textContent!==t){clearInterval(reloj);$('cuentoTxt').textContent=t;return}if(++cuento.n<cuento.lista.length)pantalla();else cerrarCuento()};
+$('cuentoSeguir').onclick=()=>{if(!cuento)return;const t=cuento.lista[cuento.n].txt;if($('cuentoTxt').textContent!==t){clearInterval(reloj);$('cuentoTxt').textContent=t;return}if(++cuento.n<cuento.lista.length)pantalla();else cerrarCuento()};
 $('cuentoSaltar').onclick=cerrarCuento;
 contar('inicio',()=>{$('intro').hidden=false;$('startBtn').focus({preventScroll:true})});
