@@ -4,7 +4,10 @@ const $=id=>document.getElementById(id);
 let S;
 const render=()=>Vista.sync(S,$('axesOn').checked); // el dibujo y la animación están en js/escena.js (Phaser)
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function reset(){
+// Cada partida tiene un número; al reiniciar, lo pendiente de la partida anterior ya no actúa
+let partida=0;
+function luego(f,ms){const g=partida;return setTimeout(()=>{if(g===partida)f()},ms)}
+function reset(){partida++;
   S={step:0,hearts:3,stars:0,tries:0,hero:{x:2,y:3},path:[],busy:false,phase:'jump',boss:0,bossHp:4,flash:0,slash:0,won:false,collected:[]};
   render();setupQuestion();
 }
@@ -58,22 +61,22 @@ function jump(i){
   const J=JUMPS[S.step],[label,f,right]=J.opts[i];
   S.busy=true;lock(true);S.tries++;
   const sim=simulate(J,f);
-  Vista.saltar(sim.pts,sim.end==='land'&&right?'land':sim.end==='land'?'wall':sim.end,()=>{
+  Vista.saltar(sim.pts,sim.end==='land'&&right?'land':sim.end==='land'?'wall':sim.end,((g)=>()=>{if(g!==partida)return;
     const btn=document.querySelector(`.opt[data-i="${i}"]`);
     if(sim.end==='land'&&right){
       btn.classList.add('right');S.hero={x:J.from.x+J.meta[0],y:J.from.y+J.meta[1]};S.path=[];
       if(S.tries===1){S.stars++;Vista.estrella(S.step);S.collected.push(S.step)}
       $('fb').className='fb good';$('fb').innerHTML='¡Aterrizó! '+J.ok;
-      setTimeout(()=>{S.busy=false;S.step++;if(S.step>=JUMPS.length){S.phase='boss';contar('antesJefe')}setupQuestion();render()},reduce?300:1400);
+      luego(()=>{S.busy=false;S.step++;if(S.step>=JUMPS.length){S.phase='boss';contar('antesJefe')}setupQuestion();render()},reduce?300:1400);
     } else {
       btn.classList.add('wrong');S.hearts--;Vista.dano(S);
       const why={spikes:'¡Tocó la bola de pinchos!',ceiling:'¡Chocó con las estalactitas!',top:'Salió volando fuera de la cueva.',water:'¡Cayó al agua!',wall:'Chocó contra una pared de roca.',short:'No llegó a la plataforma.',gap:'La función no existe en ese tramo.',land:'Cayó en otra plataforma.'}[sim.end];
       $('fb').className='fb bad';$('fb').textContent=`${why} ${J.bad[i]||''}`;
-      setTimeout(()=>{S.path=[];S.busy=false;render();
+      luego(()=>{S.path=[];S.busy=false;render();
         if(S.hearts<=0)return gameOver();
         $('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);lock(false);btn.disabled=true},reduce?300:1100);
     }
-  });
+  })(partida));
 }
 
 /* ===== Jefe ===== */
@@ -83,18 +86,18 @@ function attack(i){
   if(right){
     btn.classList.add('right');$('fb').className='fb good';$('fb').textContent='¡Tajo! '+B.ok;
     S.bossHp--;S.boss++;
-    Vista.atacar(true,S,()=>setTimeout(()=>{S.busy=false;if(S.boss>=BOSS.length){S.phase='done';win()}else{setupQuestion();render()}},reduce?200:500));
+    Vista.atacar(true,S,((g)=>()=>g===partida&&luego(()=>{S.busy=false;if(S.boss>=BOSS.length){S.phase='done';win()}else{setupQuestion();render()}},reduce?200:500))(partida));
   } else {
     btn.classList.add('wrong');S.hearts--;Vista.atacar(false,S);$('fb').className='fb bad';$('fb').textContent='El jefe contraataca. Revisa la regla de la potencia: baja el exponente y réstale 1.';
-    setTimeout(()=>{S.busy=false;if(S.hearts<=0)return gameOver();$('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);lock(false);btn.disabled=true},reduce?300:900);
+    luego(()=>{S.busy=false;if(S.hearts<=0)return gameOver();$('hearts').textContent='♥'.repeat(S.hearts)+'♡'.repeat(3-S.hearts);lock(false);btn.disabled=true},reduce?300:900);
   }
 }
-function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';setTimeout(()=>contar('final',()=>{$('endOv').hidden=false}),reduce?300:2600);$('endP').textContent=`Wilhelm derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
+function win(){S.won=true;S.hero={x:22.1,y:7};Vista.victoria(S);$('endT').textContent='¡Princesa rescatada!';luego(()=>contar('final',()=>{$('endOv').hidden=false}),reduce?300:2600);$('endP').textContent=`Wilhelm derrotó al Jefe Polinomio con ${S.hearts} ${S.hearts===1?'vida':'vidas'} y ${S.stars} de 5 estrellas (una por cada salto acertado al primer intento).`}
 function gameOver(){$('endT').textContent='Wilhelm se quedó sin vidas';$('endP').textContent='Revisa la explicación de cada error y vuelve a intentarlo.';$('endOv').hidden=false}
 
 $('startBtn').onclick=()=>{$('intro').hidden=true;bloquear();document.querySelector('.opt')?.focus()};
 $('endBtn').onclick=()=>{$('endOv').hidden=true;bloquear();reset()};
-$('restartBtn').onclick=()=>{$('endOv').hidden=true;reset()};
+$('restartBtn').onclick=()=>{$('endOv').hidden=true;bloquear();reset()};
 $('axesOn').onchange=render;
 $('pistaBtn').onclick=()=>{const t=S.phase==='jump'?PISTAS_SALTO[S.step]:PISTAS_JEFE[S.boss];if(t){$('pista').innerHTML='Pista: '+Mate.conMate(t);$('pista').hidden=false}};
 if(window.ARTE&&ARTE.portada){$('cover').src=ARTE.portada;$('cover').hidden=false}
