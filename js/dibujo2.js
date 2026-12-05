@@ -55,7 +55,7 @@ const Dibujo = (() => {
     const q = e.q, prog = QUIETO ? 1 : Math.min(1, t / 1.6), area = q.tipo === 'area';
     fondo('c2_ruinas'); c.fillStyle = IMG.c2_ruinas ? 'rgba(9,8,24,.66)' : '#100e20'; c.fillRect(0, 0, w, h);
     const f = aFuncion(q.f), a = area ? (q.a + q.b) / 2 : 0;
-    const x0 = area ? Math.min(q.a, q.b) - 1 : -1.6, x1 = area ? Math.max(q.a, q.b) + 1 : 1.6, ys = [0];
+    const x0 = area ? Math.min(q.a, q.b) - 1 : q.tipo === 'sustitucion' ? -1.2 : -1.6, x1 = area ? Math.max(q.a, q.b) + 1 : q.tipo === 'sustitucion' ? 1.2 : 1.6, ys = [0];
     for (let x = x0; x <= x1; x += (x1 - x0) / 60) { const y = f(x); if (isFinite(y)) ys.push(y); }
     const lo = Math.min(...ys) - 1, hi = Math.max(...ys) + 1, X = x => (x - x0) / (x1 - x0) * w, Y = y => h - 26 - (y - lo) / (hi - lo) * (h - 46);
     const linea = (g, p, r, col, grosor, raya) => { c.strokeStyle = col; c.lineWidth = grosor; c.setLineDash(raya || []); c.beginPath(); let ini = true; for (let i = 0; i <= 120; i++) { const x = p + (r - p) * i / 120, y = g(x); if (!isFinite(y)) continue; ini ? c.moveTo(X(x), Y(y)) : c.lineTo(X(x), Y(y)); ini = false; } c.stroke(); c.setLineDash([]); };
