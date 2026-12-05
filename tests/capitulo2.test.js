@@ -1,34 +1,43 @@
-// Pruebas del capítulo de Ingrid. Ejecutar:  node --test tests/*.test.js
+// Pruebas del capítulo de Ingrid (integrales). Ejecutar:  node --test tests/*.test.js
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { CAP2, aFuncion, esCorrecta } = require('../js/capitulo2.js');
 
-// Comprobación numérica independiente de esCorrecta()
-const cerca = (a, b) => Math.abs(a - b) < 1e-3;
+// Comprobación numérica independiente de esCorrecta(): otra fórmula y otros puntos
+function trapecios(f, a, b, n = 20000) { let s = (f(a) + f(b)) / 2; const d = (b - a) / n; for (let i = 1; i < n; i++) s += f(a + i * d); return s * d; }
 function cumple(q, v) {
-  const h = 1e-5;
-  if (q.tipo === 'limite') { const f = aFuncion(q.f); return cerca(f(q.a - h), v) && cerca(f(q.a + h), v); }
-  if (q.tipo === 'continuidad') return cerca(aFuncion(q.izq)(q.a - 1e-7, v), aFuncion(q.der)(q.a, v));
-  const f = aFuncion(q.f); return cerca((f(q.a + h) - f(q.a - h)) / (2 * h), v);
+  const f = aFuncion(q.f);
+  if (q.tipo === 'area') return Math.abs(trapecios(f, q.a, q.b) - v) < 1e-3;
+  const F = aFuncion(v), h = 1e-5;
+  return [-1.3, -0.4, 0.25, 0.9, 1.4].every(x => { const d = (F(x + h) - F(x - h)) / (2 * h); return Math.abs(d - f(x)) <= 1e-3 * Math.max(1, Math.abs(f(x))); });
 }
 
 test('aFuncion interpreta la misma expresión que ve el jugador', () => {
-  assert.equal(aFuncion('(x² − 4)/(x − 1)')(3), 2.5);
   assert.equal(aFuncion('2x³ − 5x')(2), 6);
-  assert.equal(aFuncion('kx + 1')(3, 2), 7);
   assert.equal(aFuncion('−x²')(3), -9);
+  assert.equal(aFuncion('x⁴/4')(2), 4);
+  assert.equal(aFuncion('2x(x² + 1)³')(1), 16);
+  assert.equal(aFuncion('(x² + 1)⁴/4')(1), 4);
+  assert.equal(aFuncion('x²(x² + 1)³')(1), 8);
 });
 test('aFuncion rechaza texto que no es una expresión', () => {
   assert.throws(() => aFuncion('alert(1)'));
   assert.throws(() => aFuncion(''));
 });
-test('hay 10 preguntas: 2 límites, 3 continuidad, 2 derivadas y 3 del jefe, una por tema', () => {
+test('hay 10 preguntas de integrales: antiderivadas, áreas, áreas con signo y sustitución', () => {
   const tipos = z => CAP2.filter(q => q.parte === z).map(q => q.tipo);
   assert.equal(CAP2.length, 10);
-  assert.deepEqual(tipos('escombros'), ['limite', 'limite']);
-  assert.deepEqual(tipos('ruinas'), ['continuidad', 'continuidad', 'continuidad']);
-  assert.deepEqual(tipos('camino'), ['derivada', 'derivada']);
-  assert.deepEqual(tipos('criatura'), ['limite', 'continuidad', 'derivada']);
+  assert.deepEqual(tipos('escombros'), ['antiderivada', 'antiderivada']);
+  assert.deepEqual(tipos('ruinas'), ['area', 'area', 'area']);
+  assert.deepEqual(tipos('camino'), ['area', 'area']);
+  assert.deepEqual(tipos('criatura'), ['sustitucion', 'sustitucion', 'sustitucion']);
+});
+test('en el camino la curva pasa bajo el eje: el área con signo importa', () => {
+  for (const q of CAP2.filter(q => q.parte === 'camino')) {
+    const f = aFuncion(q.f); let neg = false;
+    for (let x = q.a; x <= q.b; x += .01) if (f(x) < -0.1) neg = true;
+    assert.ok(neg, q.f);
+  }
 });
 for (const [n, q] of (CAP2 || []).entries()) {
   test(`pregunta ${n + 1} (${q.tipo}): 4 opciones distintas y solo una correcta`, () => {

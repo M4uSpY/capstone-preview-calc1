@@ -50,50 +50,49 @@ const Dibujo = (() => {
     entidad(t) { bloque(0, 0, 64, 36, '#0a0818'); for (let k = 0; k < 40; k++) bloque((k * 37) % 64, (k * 23) % 30, .5, .5, k % 2 ? VIOLETA : AZUL); bloque(24, 8, 16, 21, '#171030'); bloque(28, 4, 8, 6, '#171030'); bloque(30, 14 + Math.sin(t) * .5, 4, 4, VIOLETA); suelo('#0c1630'); wilhelm(12, 19); },
     wilhelm(t) { bloque(0, 0, 64, 36, '#2a1a30'); bloque(0, 18, 64, 11, '#5a2a3a'); suelo('#1a1220'); wilhelm(QUIETO ? 46 : 44 + (t * 1.5) % 10, 19); ingrid(10, 19); }
   };
-  // Gráfica de la pregunta
+  // Gráfica de la pregunta: la curva es el puente; en las áreas se sombrea lo que se integra
   function grafica(e, t) {
-    const q = e.q, prog = QUIETO ? 1 : Math.min(1, t / 1.6), a = q.a;
+    const q = e.q, prog = QUIETO ? 1 : Math.min(1, t / 1.6), area = q.tipo === 'area';
     fondo('c2_ruinas'); c.fillStyle = IMG.c2_ruinas ? 'rgba(9,8,24,.66)' : '#100e20'; c.fillRect(0, 0, w, h);
-    const izq = q.tipo === 'continuidad' ? aFuncion(q.izq) : aFuncion(q.f), der = q.tipo === 'continuidad' ? aFuncion(q.der) : izq;
-    const x0 = a - 2.5, x1 = a + 2.5, ys = [];
-    for (let x = a - 1.6; x <= a + 1.6; x += .13) { const y = der(x); if (isFinite(y)) ys.push(y); }
-    q.opts.forEach(o => { if (q.tipo === 'limite') ys.push(o.v); if (q.tipo === 'continuidad' && Math.abs(izq(a, o.v) - der(a)) < 9) ys.push(izq(a, o.v)); });
+    const f = aFuncion(q.f), a = area ? (q.a + q.b) / 2 : 0;
+    const x0 = area ? Math.min(q.a, q.b) - 1 : -1.6, x1 = area ? Math.max(q.a, q.b) + 1 : 1.6, ys = [0];
+    for (let x = x0; x <= x1; x += (x1 - x0) / 60) { const y = f(x); if (isFinite(y)) ys.push(y); }
     const lo = Math.min(...ys) - 1, hi = Math.max(...ys) + 1, X = x => (x - x0) / (x1 - x0) * w, Y = y => h - 26 - (y - lo) / (hi - lo) * (h - 46);
-    const linea = (f, p, r, col, g, raya) => { c.strokeStyle = col; c.lineWidth = g; c.setLineDash(raya || []); c.beginPath(); let ini = true; for (let i = 0; i <= 90; i++) { const x = p + (r - p) * i / 90, y = f(x); if (!isFinite(y)) continue; ini ? c.moveTo(X(x), Y(y)) : c.lineTo(X(x), Y(y)); ini = false; } c.stroke(); c.setLineDash([]); };
-    const punto = (x, y, lleno, col) => { c.beginPath(); c.arc(X(x), Math.max(8, Math.min(h - 8, Y(y))), 6, 0, 7); c.lineWidth = 3; c.strokeStyle = col; c.fillStyle = lleno ? col : '#100e20'; c.fill(); c.stroke(); };
+    const linea = (g, p, r, col, grosor, raya) => { c.strokeStyle = col; c.lineWidth = grosor; c.setLineDash(raya || []); c.beginPath(); let ini = true; for (let i = 0; i <= 120; i++) { const x = p + (r - p) * i / 120, y = g(x); if (!isFinite(y)) continue; ini ? c.moveTo(X(x), Y(y)) : c.lineTo(X(x), Y(y)); ini = false; } c.stroke(); c.setLineDash([]); };
     c.font = '600 13px "JetBrains Mono", monospace'; c.textAlign = 'center';
     const rot = (t, x, y, col) => { c.lineWidth = 4; c.strokeStyle = '#0b0714'; c.strokeText(t, x, y); c.fillStyle = col; c.fillText(t, x, y); };
     for (let x = Math.ceil(x0); x <= x1; x++) { c.fillStyle = x === 0 ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.16)'; c.fillRect(X(x), 0, x === 0 ? 2 : 1, h - 22); if (X(x) > 34 && X(x) < w - 12) rot(String(x).replace('-', '−'), X(x), h - 7, '#e9f0fb'); }
-    const cabe = Math.max(3, Math.floor(h / 34)), paso = [1, 2, 5, 10, 20, 50].find(p => (hi - lo) / p <= cabe) || 100;
+    const cabe = Math.max(3, Math.floor(h / 34)), paso = [1, 2, 5, 10, 20, 50, 100].find(p => (hi - lo) / p <= cabe) || 200;
     c.textAlign = 'left';
     for (let y = Math.ceil(lo / paso) * paso; y <= hi; y += paso) { c.fillStyle = y === 0 ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.16)'; c.fillRect(0, Y(y), w, y === 0 ? 2 : 1); if (Y(y) > 10 && Y(y) < h - 24) rot(String(y).replace('-', '−'), 5, Y(y) + 4, '#e9f0fb'); }
     c.textAlign = 'center';
-    c.strokeStyle = 'rgba(255,209,102,.7)'; c.lineWidth = 2; c.setLineDash([4, 5]); c.beginPath(); c.moveTo(X(a), 0); c.lineTo(X(a), h - 22); c.stroke(); c.setLineDash([]);
-    const v = e.valor, hay = v !== undefined; let altura = der;
-    if (q.tipo === 'continuidad') {
-      linea(x => der(x), a, x1, AZUL, 5);
-      if (hay) { linea(x => izq(x, v), x0, a, VIOLETA, 5); punto(a, izq(a, v), false, VIOLETA); altura = x => x < a ? izq(x, v) : der(x); }
-      punto(a, der(a), true, AZUL);
+    const v = e.valor, hay = v !== undefined;
+    if (area) {
+      // Franjas del área: azul sobre el eje, roja bajo el eje; doradas si acertó
+      const n = 80, d = (q.b - q.a) / n, hasta = Math.round(n * prog);
+      for (let i = 0; i < hasta; i++) { const x = q.a + (i + .5) * d, y = f(x); c.fillStyle = y >= 0 ? (e.ok ? 'rgba(255,209,102,.45)' : 'rgba(127,231,255,.3)') : (e.ok ? 'rgba(255,140,90,.5)' : 'rgba(255,107,107,.34)'); c.fillRect(X(q.a + i * d), Math.min(Y(0), Y(y)), X(q.a + d) - X(q.a) + .5, Math.abs(Y(y) - Y(0))); }
+      c.strokeStyle = 'rgba(255,209,102,.7)'; c.lineWidth = 2; c.setLineDash([4, 5]);
+      for (const xb of [q.a, q.b]) { c.beginPath(); c.moveTo(X(xb), 0); c.lineTo(X(xb), h - 22); c.stroke(); }
+      c.setLineDash([]);
+      linea(f, x0, x1, AZUL, 5);
     } else {
-      linea(der, x0, a - .01, VIOLETA, 5); linea(der, a + .01, x1, AZUL, 5);
-      if (q.tipo === 'limite') { if (hay) punto(a, v, true, e.ok ? ORO : '#ff6b6b'); if (!e.ok) punto(a, der(a - 1e-4), false, AZUL); altura = x => der(x === a ? x + 1e-4 : x); }
-      else { if (hay) linea(x => der(a) + v * (x - a), a - 1.4, a + 1.4, e.ok ? ORO : '#ff6b6b', 3, [8, 6]); punto(a, der(a), true, ORO); }
+      linea(f, x0, x1, AZUL, 5);
+      // La derivada de la respuesta elegida: si coincide con el puente, la respuesta es correcta
+      if (hay) linea(derivada(aFuncion(v)), x0, x0 + (x1 - x0) * prog, e.ok ? ORO : '#ff6b6b', 3, [8, 6]);
     }
-    if (e.ok && q.tipo === 'continuidad') punto(a, der(a), true, ORO);
+    const altura = f;
     if (q.parte === 'criatura') { const s = [.62, .5, .38, .26][e.golpes]; if (!sprite('criatura', w * .84, h * .88, h * .62 * s)) criatura(60 - 18 * s, 30 - 21 * s, e.tm, s); }
     // Lectura con el dedo o el mouse
     if (dedo !== null) {
       const x = Math.round((x0 + dedo / w * (x1 - x0)) * 10) / 10; let txt;
-      const hueco = q.tipo === 'limite' && Math.abs(x - a) < 1e-9, sinK = q.tipo === 'continuidad' && x < a && !hay;
-      if (hueco) txt = `x = ${a}: aquí hay un hueco`; else if (sinK) txt = `x = ${x}: este tramo depende de k`;
-      else { const y = altura(x); txt = `x = ${x} → altura ${Math.round(y * 100) / 100}`; c.fillStyle = '#fff'; c.beginPath(); c.arc(X(x), Y(y), 4, 0, 7); c.fill(); }
+      { const y = altura(x); txt = `x = ${x} → altura ${Math.round(y * 100) / 100}`; c.fillStyle = '#fff'; c.beginPath(); c.arc(X(x), Y(y), 4, 0, 7); c.fill(); }
       txt = txt.replace(/-/g, '−').replace(/[.]/g, ','); if (txt !== leido) { leido = txt; aviso(txt); }
     }
     // Ingrid camina sobre la gráfica: cruza si acierta, cae en el punto si falla
     let meta = x1 - .5; while (meta > a && Y(altura(meta)) < Math.max(50, Math.min(92, h * .2))) meta -= .05;
     const fin = !hay ? x0 + .5 : e.ok ? meta : a, px = !hay ? x0 + .5 : x0 + .5 + (fin - x0 - .5) * Math.min(1, prog * (e.ok ? 1 : 1.5));
     let yy; try { yy = altura(px === a ? px - 1e-4 : px); } catch { yy = lo; }
-    let py = hay || q.tipo !== 'continuidad' ? Y(yy) : h * .55;
+    let py = Y(yy);
     py = Math.max(Math.max(46, Math.min(88, h * .18)), Math.min(h - 24, py));
     if (hay && !e.ok && prog > .67) py += (prog - .67) / .33 * h * .5;
     if (sprite('ingrid', X(px), py, Math.max(42, Math.min(84, h * .17)))) return;

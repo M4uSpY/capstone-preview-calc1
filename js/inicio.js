@@ -2,7 +2,7 @@
 (() => {
   const CAPS = {
     wilhelm: { t: 'Wilhelm: sangre por venganza', p: 'Wilhelm lo perdió todo. Salta siguiendo funciones, vence al jefe con derivadas y rescata a la princesa.', url: 'wilhelm.html' },
-    ingrid: { t: 'Ingrid: sangre por reencuentro', p: 'Ingrid busca a Wilhelm entre las ruinas. Usa límites, continuidad y derivadas para unir lo que está roto.', url: 'ingrid.html' }
+    ingrid: { t: 'Ingrid: sangre por reencuentro', p: 'Ingrid busca a Wilhelm entre las ruinas. Usa integrales para medir y unir lo que está roto.', url: 'ingrid.html' }
   };
   const $ = id => document.getElementById(id), botones = [...document.querySelectorAll('.capitulo')];
   function elegir(k) {

@@ -17,6 +17,8 @@
       if (ch === '(') { i++; const d = lista(')'); return { d, h: '<mrow><mo>(</mo>' + d + '<mo>)</mo></mrow>' }; }
       if (ch === '{') { i++; const d = lista('}'); return { d, h: '<mrow>' + d + '</mrow>' }; }
       if (ch === '√') { i++; blanco(); const a = atomo(); return { h: '<msqrt>' + (a.d || a.h) + '</msqrt>' }; }
+      if (t.startsWith('∫[', i)) { i += 2; const de = lista(';'), a = lista(']'); return { op: true, h: '<msubsup><mo>∫</mo><mrow>' + de + '</mrow><mrow>' + a + '</mrow></msubsup>' }; }
+      if (ch === '∫') { i++; return { op: true, h: '<mo>∫</mo>' }; }
       if (t.startsWith('lim[', i)) { i += 4; const d = lista(']'); return { h: '<munder><mi>lim</mi><mrow>' + d + '</mrow></munder>' }; }
       const n = /^[0-9]+([.,][0-9]+)?/.exec(t.slice(i));
       if (n) { i += n[0].length; return { h: '<mn>' + n[0].replace('.', ',') + '</mn>' }; }

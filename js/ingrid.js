@@ -2,15 +2,16 @@
 (() => {
   const $ = id => document.getElementById(id), R = Recorrido;
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NOMBRE = { escombros: 'Escombros · Límites', ruinas: 'Ruinas · Continuidad', camino: 'Camino · Derivadas', criatura: 'La criatura' };
+  const NOMBRE = { escombros: 'Escombros · Antiderivadas', ruinas: 'Ruinas · Área bajo la curva', camino: 'Camino · Área con signo', criatura: 'La criatura · Sustitución' };
   const num = v => String(v).replace('-', '−').replace('.', ',');
   let s = R.nuevo(), reloj = null, completo = true;
 
-  const enunciado = q => q.tipo === 'limite' ? `¿A qué valor se acerca f(x) cuando x se acerca a ${q.a}?`
-    : q.tipo === 'continuidad' ? '¿Qué valor de k une los dos tramos del puente?'
-    : `¿Cuál es la pendiente del camino en x = ${q.a}?`;
-  const formula = q => q.tipo === 'limite' ? Mate.mat(`lim[x→${q.a}] ${q.f}`) : q.tipo === 'continuidad' ? Mate.tramos(q.izq, q.der, q.a) : Mate.mat(`f(x) = ${q.f} , f′(${q.a}) =`) + ' ?';
-  const opcion = (q, v) => q.tipo === 'continuidad' ? `k = ${num(v)}` : num(v);
+  const enunciado = q => q.tipo !== 'area' ? '¿Qué función, al derivarla, da la curva del puente?'
+    : q.parte === 'camino' ? `¿Cuánto vale la integral de ${num(q.a)} a ${num(q.b)}? Bajo el eje, el área cuenta negativa.`
+    : `¿Cuánto vale el área bajo el puente, de x = ${q.a} a x = ${q.b}?`;
+  const dentro = f => /[+−]/.test(f) && !/^[0-9x²³⁴]*\(.*\)[²³⁴]$/.test(f) ? `(${f})` : f;
+  const formula = q => Mate.mat(q.tipo === 'area' ? `∫[${num(q.a)};${num(q.b)}] ${dentro(q.f)} dx =` : `∫ ${dentro(q.f)} dx =`) + ' ?';
+  const opcion = (q, v) => q.tipo === 'area' ? num(v) : `F(x) = ${v} + C`;
   function hud() {
     $('vidas').textContent = '♥'.repeat(s.vidas) + '♡'.repeat(3 - s.vidas); $('vidas').setAttribute('aria-label', `${s.vidas} de 3 vidas`);
     $('estrellas').textContent = `★ ${s.estrellas}/10`;
