@@ -2,7 +2,7 @@
 
 Juego del **trabajo colaborativo de Cálculo 1 (MATH-113)** · Jala University.
 
-Valentín cae en una cueva y tiene que rescatar a la princesa. Cada salto sigue la gráfica de una función: el jugador elige la correcta entre 4 opciones. Al final derrota al **Jefe Polinomio** derivándolo hasta que solo queda la constante y desaparece.
+Dos capítulos de una misma historia. **Wilhelm: sangre por venganza**: cada salto sigue la gráfica de una función y al final derrota al **Jefe Polinomio** con derivadas. **Ingrid: sangre por reencuentro**: el puente es la gráfica de cada pregunta de integrales.
 
 ## Temas del curso
 
@@ -53,7 +53,7 @@ docs/                 → informe, boceto y capturas
 | `feature/zona1-saltos` | Saltos de funciones: recta, raíz, parábola (`js/niveles.js`) |  |
 | `feature/zona2-derivadas` | Saltos de derivadas: tangente, f′(0) (`js/niveles.js`) |  |
 | `feature/jefe` | Jefe Polinomio y combate (`js/niveles.js` → `BOSS`, `js/juego.js`) |  |
-| `feature/arte` | Personaje con la cara de Valentín, fondos y sonido (`js/juego.js`, `css/`) |  |
+| `feature/arte` | Personajes, fondos y sonido (`js/juego.js`, `css/`) |  |
 | `docs/informe` | Informe escrito y presentación (`docs/`) |  |
 
 ### Primera vez (cada integrante)

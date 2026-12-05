@@ -1,5 +1,5 @@
 // ARTE Y ANIMACIÓN con Phaser 3 (js/lib/phaser.min.js).
-// Dibuja la cueva, anima a Valentín, al jefe y los efectos. La lógica (preguntas, vidas) está en js/juego.js,
+// Dibuja la cueva, anima a Wilhelm, al jefe y los efectos. La lógica (preguntas, vidas) está en js/juego.js,
 // que llama a los métodos de `Vista`. Las imágenes vienen de js/arte.js (ARTE = {clave: dataURI});
 // si falta alguna, se dibuja un sprite de respaldo para que el juego nunca se rompa.
 
@@ -207,7 +207,7 @@ const Vista = (() => {
   });
 
   /* ===== API que usa js/juego.js ===== */
-  // Cambia la pose de Valentín (idle, salto, ataque) manteniendo su altura en pantalla
+  // Cambia la pose de Wilhelm (idle, salto, ataque) manteniendo su altura en pantalla
   function pose(k) { o.hero.setTexture('heroe_' + k); o.hero.setScale((1.5 * U) / o.hero.height); }
   function heroeEn(x, y) { o.hero.setPosition(sx(x), sy(y)); o.idle = { x, y }; }
   function dibujarEjes(J) {
@@ -267,7 +267,7 @@ const Vista = (() => {
       s.flying = true; o.sparks.explode(18, s.x, s.y);
       sc.tweens.add({ targets: s, x: GW - 60, y: 20, scale: PX * 1.6, duration: REDUCE ? 1 : 700, ease: 'Cubic.in', onComplete: () => s.setVisible(false) });
     },
-    // Valentín recibe daño: vuelve a su plataforma parpadeando
+    // Wilhelm recibe daño: vuelve a su plataforma parpadeando
     dano(S) {
       if (!REDUCE) sc.cameras.main.shake(220, .008);
       sc.cameras.main.flash(260, 255, 80, 80);
