@@ -107,7 +107,9 @@ Vista.alListo(reset);
 let cuento=null,reloj=null;
 function contar(parte,fin){cuento={lista:HISTORIA1[parte],n:0,fin};$('cuento').hidden=false;pantalla()}
 function pantalla(){
-  const p=cuento.lista[cuento.n];$('cuentoImg').src=`assets/${p.img}.png`;$('cuentoBestia').hidden=!p.bestia;
+  const p=cuento.lista[cuento.n],e=$('cuentoEscena');$('cuentoImg').src=`assets/${p.img}.png`;$('cuentoBestia').hidden=!p.bestia;
+  // Reinicia las animaciones de la escena (acercamiento lento, aparición y efecto)
+  e.dataset.fx=p.fx||'';e.dataset.lado=cuento.n%2;e.classList.remove('nueva');void e.offsetWidth;e.classList.add('nueva');
   $('cuentoVoz').textContent=p.txt;clearInterval(reloj);
   if(reduce){$('cuentoTxt').textContent=p.txt;}else{let k=0;$('cuentoTxt').textContent='';reloj=setInterval(()=>{$('cuentoTxt').textContent=p.txt.slice(0,++k);if(k>=p.txt.length)clearInterval(reloj)},28)}
   $('cuentoSeguir').focus({preventScroll:true});

@@ -105,7 +105,7 @@ const Dibujo = (() => {
     if (!QUIETO) requestAnimationFrame(cuadro);
   }
   function mostrar(e, texto) { escena = e; t0 = 0; dedo = null; leido = ''; cv.setAttribute('aria-label', texto); if (QUIETO) cuadro(1); }
-  addEventListener('resize', () => { medir(); if (QUIETO) cuadro(1); });
+  new ResizeObserver(() => { medir(); if (QUIETO) cuadro(1); }).observe(cv);
   cv.addEventListener('pointermove', ev => { if (!escena || !escena.q) return; dedo = ev.clientX - cv.getBoundingClientRect().left; if (QUIETO) cuadro(9999); });
   cv.addEventListener('pointerdown', ev => { if (escena && escena.q) dedo = ev.clientX - cv.getBoundingClientRect().left; });
   medir(); if (!QUIETO) requestAnimationFrame(cuadro);

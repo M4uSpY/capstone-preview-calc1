@@ -21,9 +21,12 @@
 
   <div class="game">
     <div id="game" role="img" aria-label="Cueva con plataformas, Wilhelm y el jefe"></div>
-    <div class="overlay" id="cuento" hidden>
-      <div class="box cuento">
-        <div class="cuadro"><img id="cuentoImg" alt="" width="480" height="270"><img id="cuentoBestia" class="bestia" src="assets/criatura.png" alt="" hidden></div>
+    <div class="cuento" id="cuento" hidden>
+      <div class="escena" id="cuentoEscena" aria-hidden="true">
+        <img id="cuentoImg" alt=""><img id="cuentoBestia" class="bestia" src="assets/criatura.png" alt="" hidden>
+        <div class="fx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="texto">
         <p class="relato" id="cuentoTxt" aria-hidden="true"></p>
         <p class="oculto" id="cuentoVoz" aria-live="polite"></p>
         <div class="row"><button class="btn ghost" id="cuentoSaltar">Saltar</button><button class="btn" id="cuentoSeguir">Continuar</button></div>
@@ -33,7 +36,7 @@
       <div class="box">
         <img class="cover" id="cover" alt="" hidden>
         <h2>Rescata a la princesa</h2>
-        <p>Wilhelm cayó en la cueva. Cada salto sigue la gráfica de una función: elige la correcta para llegar a la siguiente plataforma sin caer al agua, tocar los pinchos ni chocar con las estalactitas. Al final, derrota al <b>Jefe Polinomio</b> derivándolo hasta que desaparezca.</p>
+        <p>Wilhelm sigue el rastro de la criatura hasta una cueva. Cada salto sigue la gráfica de una función: elige la correcta para llegar a la siguiente plataforma sin caer al agua, tocar los pinchos ni chocar con las estalactitas. Al final, derrota al <b>Jefe Polinomio</b> derivándolo hasta que desaparezca.</p>
         <button class="btn" id="startBtn">Empezar</button>
         <a class="btn ghost enlace" href="index.html">Inicio</a>
       </div>
