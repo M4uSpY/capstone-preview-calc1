@@ -1,4 +1,4 @@
-# La Cueva de las Funciones
+# La Cueva de los Cálculos
 
 Juego del **trabajo colaborativo de Cálculo 1 (MATH-113)** · Jala University.
 
@@ -6,16 +6,16 @@ Dos capítulos de una misma historia. **Wilhelm: sangre por venganza**: cada sal
 
 ## Temas del curso
 
-| Zona | Tema | Qué se aplica |
-|---|---|---|
+| Zona   | Tema      | Qué se aplica                                        |
+| ------ | --------- | ---------------------------------------------------- |
 | Zona 1 | Funciones | Recta (pendiente), raíz, parábola (raíces y vértice) |
-| Zona 2 | Derivadas | Recta tangente, `f'(0)` como ángulo de despegue |
-| Jefe | Derivadas | Regla de la potencia hasta llegar a 0 |
+| Zona 2 | Derivadas | Recta tangente, `f'(0)` como ángulo de despegue      |
+| Jefe   | Derivadas | Regla de la potencia hasta llegar a 0                |
 
 ## Cómo abrirlo
 
 No necesita instalar nada: abre `index.html` con doble clic en el navegador.
-En VS Code también sirve la extensión **Live Server** (clic derecho → *Open with Live Server*).
+En VS Code también sirve la extensión **Live Server** (clic derecho → _Open with Live Server_).
 
 ## Estructura
 
@@ -45,16 +45,16 @@ docs/                 → informe, boceto y capturas
 
 ## Cómo trabajamos con ramas
 
-`main` siempre debe funcionar: **nadie sube cambios directo a `main`**. Cada quien trabaja en su rama y pide un *Pull Request*.
+`main` siempre debe funcionar: **nadie sube cambios directo a `main`**. Cada quien trabaja en su rama y pide un _Pull Request_.
 
-| Rama | Parte | Responsable |
-|---|---|---|
-| `main` | Revisa y aprueba los Pull Requests | Juan |
-| `feature/zona1-saltos` | Saltos de funciones: recta, raíz, parábola (`js/niveles.js`) |  |
-| `feature/zona2-derivadas` | Saltos de derivadas: tangente, f′(0) (`js/niveles.js`) |  |
-| `feature/jefe` | Jefe Polinomio y combate (`js/niveles.js` → `BOSS`, `js/juego.js`) |  |
-| `feature/arte` | Personajes, fondos y sonido (`js/juego.js`, `css/`) |  |
-| `docs/informe` | Informe escrito y presentación (`docs/`) |  |
+| Rama                      | Parte                                                              | Responsable |
+| ------------------------- | ------------------------------------------------------------------ | ----------- |
+| `main`                    | Revisa y aprueba los Pull Requests                                 | Juan        |
+| `feature/zona1-saltos`    | Saltos de funciones: recta, raíz, parábola (`js/niveles.js`)       |             |
+| `feature/zona2-derivadas` | Saltos de derivadas: tangente, f′(0) (`js/niveles.js`)             |             |
+| `feature/jefe`            | Jefe Polinomio y combate (`js/niveles.js` → `BOSS`, `js/juego.js`) |             |
+| `feature/arte`            | Personajes, fondos y sonido (`js/juego.js`, `css/`)                |             |
+| `docs/informe`            | Informe escrito y presentación (`docs/`)                           |             |
 
 ### Primera vez (cada integrante)
 

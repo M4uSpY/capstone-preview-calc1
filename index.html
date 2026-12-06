@@ -1,28 +1,73 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Cueva de las Funciones</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/estilos.css">
-<link rel="stylesheet" href="css/inicio.css">
-</head>
-<body data-cap="wilhelm">
-<main class="inicio">
-  <h1 class="title">La Cueva de las Funciones</h1>
-  <p class="lema">Dos historias, un mismo mundo. Elige un capítulo.</p>
-  <div class="capitulos" role="group" aria-label="Capítulos">
-    <button class="capitulo" data-cap="wilhelm" aria-pressed="true"><img src="assets/portada.png" alt="" width="384" height="256"><span>Rescata a la princesa</span></button>
-    <button class="capitulo" data-cap="ingrid" aria-pressed="false"><img src="assets/c2_criatura.png" alt="" width="480" height="270"><span>Ingrid</span></button>
-  </div>
-  <section class="detalle" aria-live="polite">
-    <h2 id="capT"></h2>
-    <p id="capP"></p>
-    <a class="btn enlace" id="jugar" href="wilhelm.html">Jugar</a>
-  </section>
-</main>
-<script src="js/inicio.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Las Cuevas del Cálculo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/inicio.css" />
+  </head>
+  <body data-cap="wilhelm">
+    <!-- Decoración de fondo -->
+    <div class="fondo" aria-hidden="true">
+      <div class="estrellas"></div>
+      <div class="rayos"></div>
+      <div class="runas">
+        <span style="--i: 0">ƒ</span><span style="--i: 1">∑</span>
+        <span style="--i: 2">∫</span><span style="--i: 3">π</span>
+        <span style="--i: 4">∞</span><span style="--i: 5">√</span>
+        <span style="--i: 6">Δ</span><span style="--i: 7">θ</span>
+      </div>
+      <div class="resplandor"></div>
+      <div class="niebla"></div>
+      <div class="niebla b"></div>
+      <div class="cristales">
+        <i></i><i></i><i></i><i></i><i></i><i></i> <i></i><i></i><i></i><i></i
+        ><i></i><i></i>
+      </div>
+      <div class="vineta"></div>
+    </div>
+
+    <main class="inicio">
+      <p class="sub">✦ Aventura matemática ✦</p>
+      <h1 class="title">Las Cuevas del Cálculo</h1>
+      <p class="lema">Dos historias, un mismo mundo. Elige un capítulo.</p>
+
+      <div class="capitulos" role="group" aria-label="Capítulos">
+        <button class="capitulo" data-cap="wilhelm" aria-pressed="true">
+          <img src="assets/portada.png" alt="" width="384" height="256" />
+          <span>Rescata a la princesa</span>
+        </button>
+        <button class="capitulo" data-cap="ingrid" aria-pressed="false">
+          <img src="assets/c2_criatura.png" alt="" width="480" height="270" />
+          <span>Ingrid</span>
+        </button>
+      </div>
+
+      <section class="detalle" aria-live="polite">
+        <h2 id="capT"></h2>
+        <p id="capP"></p>
+        <a class="btn enlace" id="jugar" href="wilhelm.html">Jugar</a>
+      </section>
+    </main>
+
+    <audio
+      id="musica"
+      src="assets/musica/intro_song.m4a"
+      loop
+      preload="auto"
+      data-clave="inicio"
+    ></audio>
+    <button id="btnMusica" class="btn btn-musica" aria-pressed="false">
+      🔇 Música
+    </button>
+
+    <script src="js/inicio.js"></script>
+    <script src="js/musica.js"></script>
+  </body>
 </html>

@@ -1,52 +1,74 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ingrid: sangre por reencuentro</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/estilos.css">
-<link rel="stylesheet" href="css/ingrid.css">
-</head>
-<body>
-<main class="wrap">
-  <div class="hud">
-    <h1 class="title">Ingrid: sangre por reencuentro</h1>
-    <div class="stats">
-      <span class="zone" id="zona"></span>
-      <span class="hearts" id="vidas" role="img"></span>
-      <span class="stars" id="estrellas"></span>
-    </div>
-  </div>
-  <div class="game"><canvas id="lienzo" role="img"></canvas></div>
-  <section class="card panel" id="panel">
-    <div class="historia" id="historia">
-      <p class="relato" id="relato" aria-hidden="true"></p>
-      <p class="oculto" id="relatoVoz" aria-live="polite"></p>
-    </div>
-    <div class="pregunta" id="pregunta" hidden>
-      <p class="q" id="q"></p>
-      <p class="formula" id="formula"></p>
-      <p class="lectura" id="lectura">Pasa el dedo o el mouse por la gráfica para leer sus puntos.</p>
-      <div class="opts" id="opts"></div>
-    </div>
-    <p class="pista" id="pista" role="status" hidden></p>
-    <p class="fb" id="fb" role="status"></p>
-    <div class="row acciones">
-      <a class="btn ghost" href="index.html#ingrid">Inicio</a>
-      <button class="btn ghost" id="pistaBtn">Ver pista</button>
-      <button class="btn ghost" id="saltar">Saltar</button>
-      <button class="btn" id="seguir">Continuar</button>
-    </div>
-  </section>
-</main>
-<script src="js/capitulo2.js"></script>
-<script src="js/historia2.js"></script>
-<script src="js/arte2.js"></script>
-<script src="js/mate.js"></script>
-<script src="js/recorrido2.js"></script>
-<script src="js/dibujo2.js"></script>
-<script src="js/ingrid.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ingrid: sangre por reencuentro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/ingrid.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="hud">
+        <h1 class="title">Ingrid: sangre por reencuentro</h1>
+        <div class="stats">
+          <button id="btnMusica" class="btn ghost" aria-pressed="false">
+            🔇 Música
+          </button>
+          <button id="btnNarrador" class="btn ghost" aria-pressed="true">
+            🎙️ Narrador
+          </button>
+          <span class="zone" id="zona"></span>
+          <span class="hearts" id="vidas" role="img"></span>
+          <span class="stars" id="estrellas"></span>
+        </div>
+      </div>
+      <div class="game"><canvas id="lienzo" role="img"></canvas></div>
+      <section class="card panel" id="panel">
+        <div class="historia" id="historia">
+          <p class="relato" id="relato" aria-hidden="true"></p>
+          <p class="oculto" id="relatoVoz" aria-live="polite"></p>
+        </div>
+        <div class="pregunta" id="pregunta" hidden>
+          <p class="q" id="q"></p>
+          <p class="formula" id="formula"></p>
+          <p class="lectura" id="lectura">
+            Pasa el dedo o el mouse por la gráfica para leer sus puntos.
+          </p>
+          <div class="opts" id="opts"></div>
+        </div>
+        <p class="pista" id="pista" role="status" hidden></p>
+        <p class="fb" id="fb" role="status"></p>
+        <div class="row acciones">
+          <a class="btn ghost" href="index.html#ingrid">Inicio</a>
+          <button class="btn ghost" id="pistaBtn">Ver pista</button>
+          <button class="btn ghost" id="saltar">Saltar</button>
+          <button class="btn" id="seguir">Continuar</button>
+        </div>
+      </section>
+    </main>
+    <script src="js/capitulo2.js"></script>
+    <script src="js/historia2.js"></script>
+    <script src="js/arte2.js"></script>
+    <script src="js/mate.js"></script>
+    <script src="js/recorrido2.js"></script>
+    <script src="js/dibujo2.js"></script>
+    <script src="js/ingrid.js"></script>
+    <audio
+      id="musica"
+      src="assets/musica/ingrid_song.m4a"
+      loop
+      preload="auto"
+      data-clave="ingrid"
+      data-volumen="0.6"
+    ></audio>
+    <script src="js/musica.js"></script>
+    <script src="js/narrador.js"></script>
+    <script src="js/efectos.js"></script>
+  </body>
 </html>
